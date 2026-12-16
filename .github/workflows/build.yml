@@ -2,7 +2,7 @@ name: Build and Package
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, resource-manager ]
 
 jobs:
   build:
@@ -12,10 +12,16 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
-          java-version: '25'
+          java-version: '21'
           cache: 'gradle'
           distribution: 'microsoft'
       - name: Build with Gradle
         run: |
           chmod +x ./gradlew
-          ./gradlew build
+          ./gradlew :fabric:build
+      - name: Upload ResourceManager jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ResourceManager-1.21.11
+          path: fabric/build/libs/*.jar
+          if-no-files-found: error
