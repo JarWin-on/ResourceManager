@@ -144,10 +144,19 @@ public class ScanStore {
                 Files.createDirectories(parentDir);
             }
 
+            if (Files.notExists(configPath)) {
+                LOGGER.info("Scan store not found. Creating default scan categories.");
+                createDefaultCategories();
+                return;
+            }
+
             String jsonContent = Files.readString(configPath);
             categories = GSON.fromJson(jsonContent, JsonArray.class);
+            if (categories == null) {
+                throw new IllegalStateException("Scan store is empty or does not contain a JSON array.");
+            }
         } catch (Exception e) {
-            LOGGER.error("Failed to load scan store from file: {}", e.getMessage());
+            LOGGER.error("Failed to load scan store from file. Existing data was left untouched: {}", e.getMessage());
             return;
         }
 
