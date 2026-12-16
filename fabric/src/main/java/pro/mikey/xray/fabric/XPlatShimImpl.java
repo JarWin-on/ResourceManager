@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import java.util.function.Supplier;
 
 public class XPlatShimImpl implements XPlatShim {
-    private final Supplier<Path> configPath = () -> FabricLoader.getInstance().getConfigDir().resolve("xray");
+    private final Supplier<Path> configPath = () -> FabricLoader.getInstance().getConfigDir().resolve("resourcemanager");
 
     @Override
     public TagKey<Block> oreTag() {
