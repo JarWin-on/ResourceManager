@@ -55,7 +55,7 @@ public enum ScanController {
     // Thread management
 
     // Draw states
-    private boolean resourceManagerActive = false; // Off by default
+    private boolean xrayActive = false; // Off by default
 
     public void init() {
         this.scanStore.load();
@@ -66,11 +66,11 @@ public enum ScanController {
 //    }
 
     // Public accessors
-    public boolean isResourceManagerActive() {
+    public boolean isXRayActive() {
         return this.xrayActive && Minecraft.getInstance().level != null && Minecraft.getInstance().player != null;
     }
 
-    public void toggleResourceManager() {
+    public void toggleXRay() {
         if (!xrayActive) // enable drawing
         {
             syncRenderList.clear(); // first, clear the buffer
