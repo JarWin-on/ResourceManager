@@ -23,3 +23,7 @@ Controls can be changed in Minecraft's key-bindings settings.
 This is a modified, Fabric-only fork of Advanced XRay by ErrorMikey. The original project and its contributors retain authorship of the upstream work. This fork's changes are maintained in this repository. Distributed under GNU GPL v3.0; see [LICENSE](LICENSE).
 
 Use the mod only where permitted by the server or world rules.
+
+## Build
+
+The ResourceManager branch targets Minecraft 1.21.11. Build the Fabric mod with `./gradlew :fabric:build`; the packaged JAR is produced in `fabric/build/libs/`.
