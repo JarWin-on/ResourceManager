@@ -19,8 +19,8 @@ public enum XRay {
     private static final Logger LOGGER = LogManager.getLogger();
     public static final XPlatShim XPLAT = ServiceLoader.load(XPlatShim.class).findFirst().orElseThrow();
     private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(XRay.id("category"));
-    public static final KeyMapping TOGGLE_KEY = new KeyMapping(I18n.get("resourcemanager.config.toggle"), GLFW.GLFW_KEY_BACKSLASH, CATEGORY);
-    public static final KeyMapping OPEN_GUI_KEY = new KeyMapping(I18n.get("resourcemanager.config.open"), GLFW.GLFW_KEY_G, CATEGORY);
+    public static final KeyMapping TOGGLE_KEY = new KeyMapping(I18n.get("xray.config.toggle"), GLFW.GLFW_KEY_BACKSLASH, CATEGORY);
+    public static final KeyMapping OPEN_GUI_KEY = new KeyMapping(I18n.get("xray.config.open"), GLFW.GLFW_KEY_G, CATEGORY);
 
     public void init() {}
     public void onToggleKeyPressed() {
