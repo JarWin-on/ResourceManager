@@ -26,7 +26,7 @@ public enum ScanController {
     private final ExecutorService SCANNER = Executors.newFixedThreadPool(4, new ThreadFactory() {
         @Override
         public Thread newThread(@NotNull Runnable r) {
-            Thread thread = new Thread(r, "XRay-Scanner");
+            Thread thread = new Thread(r, "ResourceManager-Scanner");
             thread.setDaemon(true); // Daemon threads do not prevent the JVM from exiting
             return thread;
         }
@@ -55,7 +55,7 @@ public enum ScanController {
     // Thread management
 
     // Draw states
-    private boolean xrayActive = false; // Off by default
+    private boolean resourceManagerActive = false; // Off by default
 
     public void init() {
         this.scanStore.load();
@@ -66,11 +66,11 @@ public enum ScanController {
 //    }
 
     // Public accessors
-    public boolean isXRayActive() {
+    public boolean isResourceManagerActive() {
         return this.xrayActive && Minecraft.getInstance().level != null && Minecraft.getInstance().player != null;
     }
 
-    public void toggleXRay() {
+    public void toggleResourceManager() {
         if (!xrayActive) // enable drawing
         {
             syncRenderList.clear(); // first, clear the buffer
