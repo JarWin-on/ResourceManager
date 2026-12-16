@@ -3,6 +3,7 @@ name: Build and Package
 on:
   push:
     branches: [ main, resource-manager ]
+  workflow_dispatch:
 
 jobs:
   build:
