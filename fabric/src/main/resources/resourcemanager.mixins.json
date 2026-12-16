@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "pro.mikey.xray.mixins",
+  "package": "com.jarwin.resourcemanager.mixins",
   "compatibilityLevel": "JAVA_21",
   "client": ["LevelMixin"],
   "mixins": [],

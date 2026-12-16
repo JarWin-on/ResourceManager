@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "ResourceManager",
   "description": "A client-side block highlighting and resource discovery mod for Fabric.",
-  "authors": ["JarWin-on", "Based on Advanced XRay by ErrorMikey"],
+  "authors": ["JarWin-on", "Based on Advanced ResourceManager by ErrorMikey"],
   "contact": {
     "homepage": "https://github.com/JarWin-on/ResourceManager",
     "sources": "https://github.com/JarWin-on/ResourceManager"
