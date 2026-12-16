@@ -3,8 +3,7 @@ plugins {
 }
 
 loom {
-    accessWidenerPath = project(":common").file("src/main/resources/xray.accesswidener")
-
+    accessWidenerPath = project(":common").file("src/main/resources/resourcemanager.accesswidener")
     runs {
         client {
             source = sourceSets.main
@@ -12,41 +11,20 @@ loom {
             client()
         }
     }
-
     mods {
-        "xray" {
+        "resourcemanager" {
             sourceSet sourceSets.main
             sourceSet("main", project(":common"))
         }
     }
-
-    mixin {
-        useLegacyMixinAp = false
-    }
+    mixin { useLegacyMixinAp = false }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
-
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
-repositories {
-}
-
-java {
-    withSourcesJar()
-}
-
-publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            groupId project.group
-            artifactId project.base.archivesName.get()
-            version project.version
-            from components.java
-        }
-    }
-}
+java { withSourcesJar() }
