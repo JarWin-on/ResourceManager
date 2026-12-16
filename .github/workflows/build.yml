@@ -20,3 +20,9 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew :fabric:build
+      - name: Upload ResourceManager JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ResourceManager-1.21.11
+          path: fabric/build/libs/*.jar
+          if-no-files-found: error
